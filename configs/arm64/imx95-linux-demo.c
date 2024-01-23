@@ -34,7 +34,7 @@ struct {
 	struct jailhouse_cell_desc cell;
 	__u64 cpus[1];
 	struct jailhouse_memory mem_regions[24];
-	struct jailhouse_irqchip irqchips[2];
+	struct jailhouse_irqchip irqchips[3];
 	struct jailhouse_pci_device pci_devices[4];
 } __attribute__((packed)) config = {
 	.cell = {
@@ -147,6 +147,14 @@ struct {
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_IO,
 		},
+		/* mu3 */
+		{
+			.phys_start = 0x445d0000,
+			.virt_start = 0x445d0000,
+			.size = 0x10000,
+			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
+				JAILHOUSE_MEM_IO | JAILHOUSE_MEM_LOADABLE,
+		},
 		/* RAM: Top at 4GB Space */ {
 			.phys_start = 0xffb00000,
 			.virt_start = 0,
@@ -188,6 +196,14 @@ struct {
 			.pin_base = 32,
 			.pin_bitmap = {
 				0, 0, (1 << (86 + 32 - 32 - 64)) | (1 << (64 + 32 - 32 - 64)), 0
+			},
+		},
+		{
+			/* mu3 */
+			.address = 0x48000000,
+			.pin_base = 160,
+			.pin_bitmap = {
+				0, 0, 0, (1 << (228 + 32 - 160 - 96))
 			},
 		},
 		{
