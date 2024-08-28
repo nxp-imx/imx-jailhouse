@@ -325,6 +325,7 @@ class ARMCommon:
             decompression_space = decompression_factor * kernel_size
             kernel_size += decompression_space
             image_size += decompression_space
+            image_size += ramdisk_size * (1 + decompression_factor)
 
         if not args.dtb:
             print('No device tree specified', file=sys.stderr)
