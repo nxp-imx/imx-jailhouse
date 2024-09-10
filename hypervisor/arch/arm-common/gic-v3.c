@@ -567,7 +567,7 @@ static u32 gicv3_read_iar_irqn(void)
 static void gicv3_eoi_irq(u32 irq_id, bool deactivate)
 {
 	arm_write_sysreg(ICC_EOIR1_EL1, irq_id);
-	if (deactivate)
+	if (deactivate && !is_lpi(irq_id))
 		arm_write_sysreg(ICC_DIR_EL1, irq_id);
 }
 
@@ -685,7 +685,7 @@ static void gicv3_inject_phys_irq(u16 irq_id)
 	unsigned int offset = (irq_id / 32) * 4;
 	unsigned int mask = 1 << (irq_id % 32);
 
-	if (!is_spi(irq_id)) {
+	if (is_sgi_ppi(irq_id)) {
 		/*
 		 * Hardware interrupts are physically active until they are
 		 * processed by the cell. Deactivate them first so that we can
@@ -697,12 +697,16 @@ static void gicv3_inject_phys_irq(u16 irq_id)
 
 		/* inject via GICR */
 		mmio_write32(gicr + GICR_ISPENDR, mask);
-	} else {
+	} else if (is_lpi(irq_id)) {
+		printk("LPI %d\n", irq_id);
+	} else if (is_spi(irq_id)) {
 		/* see above */
 		mmio_write32(gicd_base + GICD_ICACTIVER + offset, mask);
 
 		/* injet via GICD */
 		mmio_write32(gicd_base + GICD_ISPENDR + offset, mask);
+	} else {
+		printk("Unexpected irq %d\n", irq_id);
 	}
 }
 

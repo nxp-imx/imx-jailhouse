@@ -39,7 +39,9 @@
 
 #define is_sgi(irqn)			((u32)(irqn) < 16)
 #define is_ppi(irqn)			((irqn) > 15 && (irqn) < 32)
+#define is_sgi_ppi(irqn)		((irqn) < 32)
 #define is_spi(irqn)			((irqn) > 31 && (irqn) < 1020)
+#define is_lpi(irqn)			((irqn) >= 8192)
 
 #define REG_RANGE(base, n, size)	(base)...((base) + (n - 1) * (size))
 
