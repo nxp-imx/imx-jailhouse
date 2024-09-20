@@ -31,6 +31,7 @@ always-y := $(CONFIGS:.c=.cell)
 
 targets += $(CONFIGS:.c=.o) $(CONFIGS:.c=.cell)
 
+need-dtbslist = 1
 DTS = $(shell cd $(src); ls $(SRCARCH)/dts/*.dts 2>/dev/null)
 always-y += $(DTS:.dts=.dtb)
 targets += $(DTS:.dts=.dtb)
