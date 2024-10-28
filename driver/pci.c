@@ -21,6 +21,11 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #endif
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,12,0)
+#include <linux/pci-ecam.h>
+#include <linux/of_platform.h>
+#endif
+
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4,15,0)
 #define of_overlay_apply(overlay, id)	(*id = of_overlay_create(overlay))
 #define of_overlay_remove(id)		of_overlay_destroy(*id)
@@ -489,6 +494,27 @@ out_compat:
 static void destroy_vpci_of_overlay(void)
 {
 	if (overlay_applied) {
+		/*
+		 * This should be 6.6, but NXP downstream kernel not
+		 * have the changes to pci_host_common_remove to check
+		 * bridge->bus, so use 6.12 as of now.
+		 */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,12,0)
+		struct device_node *vpci_node = NULL;
+
+		vpci_node = of_find_node_by_path("/pci@0");
+		if (vpci_node) {
+			struct platform_device *pdev = of_find_device_by_node(vpci_node);
+			if (!pdev)
+				printk("Not found device for /pci@0\n");
+			else {
+				pci_host_common_remove(pdev);
+				platform_device_put(pdev);
+			}
+		}
+		of_node_put(vpci_node);
+#endif
+
 		of_changeset_revert(&overlay_changeset);
 		of_changeset_destroy(&overlay_changeset);
 		of_overlay_remove(&overlay_id);
