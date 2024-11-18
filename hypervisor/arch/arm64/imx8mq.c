@@ -11,6 +11,7 @@
  */
 
 #include <jailhouse/printk.h>
+#include <jailhouse/percpu.h>
 #include <asm/smccc.h>
 #include <asm/traps.h>
 
@@ -20,6 +21,9 @@
 long sip_dispatch(struct trap_context *ctx)
 {
 	unsigned long ret[4];
+
+	if (this_cell() != &root_cell)
+		return ARM_SMCCC_NOT_SUPPORTED;
 
 	call_smcc64(ctx->regs[0], ctx->regs[1], ctx->regs[2], ctx->regs[3],
 		    ctx->regs[4], ctx->regs[5], ctx->regs[6], ret);
