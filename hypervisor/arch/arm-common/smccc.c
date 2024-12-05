@@ -169,6 +169,10 @@ enum trap_return handle_smc(struct trap_context *ctx)
 
 	case ARM_SMCCC_OWNER_TRUSTED_APP ... ARM_SMCCC_OWNER_TRUSTED_APP_END:
 	case ARM_SMCCC_OWNER_TRUSTED_OS ... ARM_SMCCC_OWNER_TRUSTED_OS_END:
+		if (this_cell() != &root_cell) {
+			ret = TRAP_UNHANDLED;
+			break;
+		}
 		trust_dispatch(ctx);
 		break;
 
