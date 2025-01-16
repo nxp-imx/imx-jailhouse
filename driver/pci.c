@@ -508,8 +508,8 @@ static void destroy_vpci_of_overlay(void)
 			if (!pdev)
 				printk("Not found device for /pci@0\n");
 			else {
-				pci_host_common_remove(pdev);
-				platform_device_put(pdev);
+				device_release_driver(&pdev->dev);
+				put_device(&pdev->dev);
 			}
 		}
 		of_node_put(vpci_node);
