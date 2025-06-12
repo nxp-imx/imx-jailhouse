@@ -107,7 +107,7 @@
 
 #define COMM_REGION_GENERIC_HEADER					\
 	/** Communication region magic JHCOMM */			\
-	char signature[6];						\
+	char signature[6] __attribute__ ((nonstring));						\
 	/** Communication region ABI revision */			\
 	__u16 revision;							\
 	/** Cell state, initialized by hypervisor, updated by cell. */	\

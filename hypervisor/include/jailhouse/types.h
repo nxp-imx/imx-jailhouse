@@ -19,7 +19,9 @@
 
 #ifndef __ASSEMBLY__
 
+#if __GNUC__ < 15
 typedef enum { true = 1, false = 0 } bool;
+#endif
 
 /** Describes a CPU set. */
 struct cpu_set {
