@@ -535,7 +535,7 @@ static ssize_t remap_pool_used_show(struct device *dev,
 	return info_show(dev, buffer, JAILHOUSE_INFO_REMAP_POOL_USED);
 }
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,16,0)
 static ssize_t core_show(struct file *filp, struct kobject *kobj,
 			 const struct bin_attribute *attr, char *buf, loff_t off,
 			 size_t count)
