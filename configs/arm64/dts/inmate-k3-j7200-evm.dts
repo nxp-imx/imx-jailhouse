@@ -224,6 +224,7 @@
 			compatible = "ti,sci-inta";
 			reg = <0x0 0x33d00000 0x0 0x100000>;
 			interrupt-controller;
+			#interrupt-cells = <1>;
 			interrupt-parent = <&main_navss_intr>;
 			msi-controller;
 			ti,sci = <&dmsc>;
