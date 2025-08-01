@@ -48,34 +48,34 @@ struct {
 	.mem_regions = {
 		/* IVSHMEM shared memory regions (demo) */
 		{
-			.phys_start = 0xfd900000,
-			.virt_start = 0xfd900000,
+			.phys_start = 0xff900000,
+			.virt_start = 0xff900000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd901000,
-			.virt_start = 0xfd901000,
+			.phys_start = 0xff901000,
+			.virt_start = 0xff901000,
 			.size = 0x9000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				 JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd90a000,
-			.virt_start = 0xfd90a000,
+			.phys_start = 0xff90a000,
+			.virt_start = 0xff90a000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd90c000,
-			.virt_start = 0xfd90c000,
+			.phys_start = 0xff90c000,
+			.virt_start = 0xff90c000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				 JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd90e000,
-			.virt_start = 0xfd90e000,
+			.phys_start = 0xff90e000,
+			.virt_start = 0xff90e000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},

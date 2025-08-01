@@ -26,7 +26,7 @@ struct {
 		.architecture = JAILHOUSE_ARM64,
 		.flags = JAILHOUSE_SYS_VIRTUAL_DEBUG_CONSOLE,
 		.hypervisor_memory = {
-			.phys_start = 0xfdc00000,
+			.phys_start = 0xffc00000,
 			.size =       0x00400000,
 		},
 		.debug_console = {
@@ -37,7 +37,7 @@ struct {
 			.type = JAILHOUSE_CON_TYPE_IMX_LPUART,
 		},
 		.platform_info = {
-			.pci_mmconfig_base = 0xfd700000,
+			.pci_mmconfig_base = 0xff700000,
 			.pci_mmconfig_end_bus = 0,
 			.pci_is_virtual = 1,
 			.pci_domain = 0,
@@ -66,14 +66,14 @@ struct {
 	.mem_regions = {
 		/* IVSHMEM shared memory region (virtio-blk back-end) */
 		{
-			.phys_start = 0xfd900000,
-			.virt_start = 0xfd900000,
+			.phys_start = 0xff900000,
+			.virt_start = 0xff900000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ,
 		},
 		{
-			.phys_start = 0xfd901000,
-			.virt_start = 0xfd901000,
+			.phys_start = 0xff901000,
+			.virt_start = 0xff901000,
 			.size = 0xdf000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE,
 		},
@@ -81,14 +81,14 @@ struct {
 		{ 0 },
 		/* IVSHMEM shared memory region (virtio-con back-end) */
 		{
-			.phys_start = 0xfd9e0000,
-			.virt_start = 0xfd9e0000,
+			.phys_start = 0xff9e0000,
+			.virt_start = 0xff9e0000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ,
 		},
 		{
-			.phys_start = 0xfd9e1000,
-			.virt_start = 0xfd9e1000,
+			.phys_start = 0xff9e1000,
+			.virt_start = 0xff9e1000,
 			.size = 0xf000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE,
 		},
@@ -96,37 +96,37 @@ struct {
 		{ 0 },
 		/* IVHSMEM shared memory region for 00:00.0 (demo)*/
 		{
-			.phys_start = 0xfd9f0000,
-			.virt_start = 0xfd9f0000,
+			.phys_start = 0xff9f0000,
+			.virt_start = 0xff9f0000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ,
 		},
 		{
-			.phys_start = 0xfd9f1000,
-			.virt_start = 0xfd9f1000,
+			.phys_start = 0xff9f1000,
+			.virt_start = 0xff9f1000,
 			.size = 0x9000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE,
 		},
 		{
-			.phys_start = 0xfd9fa000,
-			.virt_start = 0xfd9fa000,
+			.phys_start = 0xff9fa000,
+			.virt_start = 0xff9fa000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE,
 		},
 		{
-			.phys_start = 0xfd9fc000,
-			.virt_start = 0xfd9fc000,
+			.phys_start = 0xff9fc000,
+			.virt_start = 0xff9fc000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ,
 		},
 		{
-			.phys_start = 0xfd9fe000,
-			.virt_start = 0xfd9fe000,
+			.phys_start = 0xff9fe000,
+			.virt_start = 0xff9fe000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ,
 		},
 		/* IVSHMEM shared memory regions for 00:01.0 (networking) */
-		JAILHOUSE_SHMEM_NET_REGIONS(0xfda00000, 0),
+		JAILHOUSE_SHMEM_NET_REGIONS(0xffa00000, 0),
 		/* IO */ {
 			.phys_start = 0x00000000,
 			.virt_start = 0x00000000,
@@ -137,29 +137,31 @@ struct {
 		/* RAM */ {
 			.phys_start = 0x80000000,
 			.virt_start = 0x80000000,
-			.size = 0x50000000,
+			.size = 0x16000000,
+			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
+				JAILHOUSE_MEM_EXECUTE,
+		},
+		/* 0x96000000, size 0x1e000000 is for optee */
+		/* RAM */ {
+			.phys_start = 0x9e000000,
+			.virt_start = 0x9e000000,
+			.size = 0x32000000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_EXECUTE,
 		},
 		/* Inmate memory */{
 			.phys_start = 0xd0000000,
 			.virt_start = 0xd0000000,
-			.size = 0x2d700000,
+			.size = 0x2f700000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_EXECUTE,
 		},
 		/* Loader */{
-			.phys_start = 0xfdb00000,
-			.virt_start = 0xfdb00000,
+			.phys_start = 0xffb00000,
+			.virt_start = 0xffb00000,
 			.size = 0x100000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_EXECUTE,
-		},
-		/* OP-TEE reserved memory?? */{
-			.phys_start = 0xfe000000,
-			.virt_start = 0xfe000000,
-			.size = 0x2000000,
-			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE,
 		},
 	},
 

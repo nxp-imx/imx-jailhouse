@@ -47,14 +47,14 @@ struct {
 	.mem_regions = {
 		/* IVSHMEM shared memory region (virtio-blk front) */
 		{
-			.phys_start = 0xfd900000,
-			.virt_start = 0xfd900000,
+			.phys_start = 0xff900000,
+			.virt_start = 0xff900000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd901000,
-			.virt_start = 0xfd901000,
+			.phys_start = 0xff901000,
+			.virt_start = 0xff901000,
 			.size = 0xdf000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_ROOTSHARED,
@@ -63,14 +63,14 @@ struct {
 		{ 0 },
 		/* IVSHMEM shared memory region (virtio-con front) */
 		{
-			.phys_start = 0xfd9e0000,
-			.virt_start = 0xfd9e0000,
+			.phys_start = 0xff9e0000,
+			.virt_start = 0xff9e0000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd9e1000,
-			.virt_start = 0xfd9e1000,
+			.phys_start = 0xff9e1000,
+			.virt_start = 0xff9e1000,
 			.size = 0xf000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_ROOTSHARED,
@@ -79,39 +79,39 @@ struct {
 		{ 0 },
 		/* IVHSMEM shared memory region for 00:00.0 (demo )*/
 		{
-			.phys_start = 0xfd9f0000,
-			.virt_start = 0xfd9f0000,
+			.phys_start = 0xff9f0000,
+			.virt_start = 0xff9f0000,
 			.size = 0x1000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd9f1000,
-			.virt_start = 0xfd9f1000,
+			.phys_start = 0xff9f1000,
+			.virt_start = 0xff9f1000,
 			.size = 0x9000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd9fa000,
-			.virt_start = 0xfd9fa000,
+			.phys_start = 0xff9fa000,
+			.virt_start = 0xff9fa000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd9fc000,
-			.virt_start = 0xfd9fc000,
+			.phys_start = 0xff9fc000,
+			.virt_start = 0xff9fc000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_ROOTSHARED,
 		},
 		{
-			.phys_start = 0xfd9fe000,
-			.virt_start = 0xfd9fe000,
+			.phys_start = 0xff9fe000,
+			.virt_start = 0xff9fe000,
 			.size = 0x2000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_ROOTSHARED,
 		},
 		/* IVSHMEM shared memory regions for 00:01.0 (networking) */
-		JAILHOUSE_SHMEM_NET_REGIONS(0xfda00000, 1),
+		JAILHOUSE_SHMEM_NET_REGIONS(0xffa00000, 1),
 		/* earlycon: lpuart1 */
 		{
 			.phys_start = 0x44380000,
@@ -137,7 +137,7 @@ struct {
 				JAILHOUSE_MEM_IO,
 		},
 		/* RAM: Top at 4GB Space */ {
-			.phys_start = 0xfdb00000,
+			.phys_start = 0xffb00000,
 			.virt_start = 0,
 			.size = 0x10000, /* 64KB */
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
@@ -150,7 +150,7 @@ struct {
 			 */
 			.phys_start = 0xd0000000,
 			.virt_start = 0xd0000000,
-			.size = 0x2d700000,
+			.size = 0x2f700000,
 			.flags = JAILHOUSE_MEM_READ | JAILHOUSE_MEM_WRITE |
 				JAILHOUSE_MEM_EXECUTE | JAILHOUSE_MEM_DMA |
 				JAILHOUSE_MEM_LOADABLE,
