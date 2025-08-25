@@ -18,4 +18,4 @@
 	bool suspended;							\
 	bool suspending;						\
 	bool resuming;							\
-	bool sdei_event;
+	bool sdei_event __attribute__((aligned(2)));
