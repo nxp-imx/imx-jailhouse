@@ -167,6 +167,10 @@ enum trap_return handle_smc(struct trap_context *ctx)
 		regs[0] = psci_dispatch(ctx);
 		break;
 
+	case ARM_SMCCC_OWNER_VENDOR_HYP:
+		regs[0] = ARM_SMCCC_NOT_SUPPORTED;
+		break;
+
 	case ARM_SMCCC_OWNER_TRUSTED_APP ... ARM_SMCCC_OWNER_TRUSTED_APP_END:
 	case ARM_SMCCC_OWNER_TRUSTED_OS ... ARM_SMCCC_OWNER_TRUSTED_OS_END:
 		if (this_cell() != &root_cell) {
