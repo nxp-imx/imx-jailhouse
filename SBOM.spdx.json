@@ -2,30 +2,30 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-01-20T09:31:32Z",
+    "created": "2026-08-25T03:34:34Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.26"
+    "licenseListVersion": "3.28"
   },
-  "name": "imx-jailhouse-LF_6.18.2_IMX952_ER",
+  "name": "imx-jailhouse-lf-6.18.37-2.1.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/e0efe0ba-0293-494d-94b4-c4004db3a414",
+  "documentNamespace": "https://nxp.com/spdx/8b8e9406-2c69-47f5-aa90-a291f3cba634",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-e0efe0ba-0293-494d-94b4-c4004db3a414",
+      "SPDXID": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634",
       "name": "imx-jailhouse",
-      "versionInfo": "LF_6.18.2_IMX952_ER",
-      "licenseConcluded": "(GPL-2.0-only)",
-      "licenseDeclared": "(GPL-2.0-only)",
-      "downloadLocation": "https://github.com/nxp-imx/imx-jailhouse -b lf-6.18.2-imx952-er1",
+      "versionInfo": "lf-6.18.37-2.1.0",
+      "licenseConcluded": "GPL-2.0-only",
+      "licenseDeclared": "GPL-2.0-only",
+      "downloadLocation": "https://github.com/nxp-imx/imx-jailhouse -b lf-6.18.37-2.1.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-ce5ae257-fc8f-4533-a77f-88ae35278f9b",
+      "SPDXID": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634---ce5ae257-fc8f-4533-a77f-88ae35278f9b",
       "name": "Jailhouse",
       "versionInfo": "v0.12",
       "licenseConcluded": "GPL-2.0-only",
@@ -53,17 +53,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-e0efe0ba-0293-494d-94b4-c4004db3a414"
+      "relatedSpdxElement": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634"
     },
     {
-      "spdxElementId": "SPDXRef-package-e0efe0ba-0293-494d-94b4-c4004db3a414",
+      "spdxElementId": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-ce5ae257-fc8f-4533-a77f-88ae35278f9b"
+      "relatedSpdxElement": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634---ce5ae257-fc8f-4533-a77f-88ae35278f9b"
     },
     {
-      "spdxElementId": "SPDXRef-package-e0efe0ba-0293-494d-94b4-c4004db3a414",
+      "spdxElementId": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634",
       "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-ce5ae257-fc8f-4533-a77f-88ae35278f9b"
+      "relatedSpdxElement": "SPDXRef-package-8b8e9406-2c69-47f5-aa90-a291f3cba634---ce5ae257-fc8f-4533-a77f-88ae35278f9b"
     }
   ]
 }
